@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    container_name: automatisation-1
+    ports:
+      - "3000:3000"
+#    volumes:
+#      - .:/app
+    command: ["node", "server.js"]
