@@ -16,6 +16,5 @@ build:
   stage: build
   tags:
     - docker
-  image: node:alpine
   script:
-    - docker compose build
+    - docker build -t my-app:$CI_COMMIT_SHORT_SHA .
