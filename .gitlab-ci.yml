@@ -8,5 +8,5 @@ stage01:
   image: node:alpine
   script:
     - npm install
-    - npm run eslint
+    - npm run lint
     - npm run test
