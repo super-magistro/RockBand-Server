@@ -18,4 +18,4 @@ build:
     - docker
   image: node:alpine
   script:
-    - npm run build
+    - docker compose build
