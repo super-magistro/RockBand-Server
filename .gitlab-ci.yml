@@ -1,9 +1,9 @@
 stages:
-  - stage01
+  - npm
   - build
 
-stage01:
-  stage: stage01
+npm:
+  stage: npm
   tags :
     - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
   image: node:alpine
