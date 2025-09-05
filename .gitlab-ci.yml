@@ -1,5 +1,6 @@
 stages:
   - stage01
+  - build
 
 stage01:
   stage: stage01
@@ -10,3 +11,11 @@ stage01:
     - npm install
     - npm run lint
     - npm run test
+
+build:
+  stage: build
+  tags:
+    - docker
+  image: node:alpine
+  script:
+    - npm run build
