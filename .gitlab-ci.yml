@@ -1,0 +1,12 @@
+stages:
+  - stage01
+
+stage01:
+  stage: stage01
+  tags :
+    - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
+  image: node:alpine
+  script:
+    - npm intall
+    - npm run eslint
+    - npm run test
