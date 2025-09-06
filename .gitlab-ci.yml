@@ -16,5 +16,8 @@ build:
   stage: build
   tags:
     - docker
+  before_script:
+    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY
+    - docker info
   script:
     - docker build -t my-app:$CI_COMMIT_SHORT_SHA .

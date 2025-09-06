@@ -110,6 +110,11 @@ Ajoutez ces lignes à votre étape de build :
 ```
 
 > A quoi correspondent ces variables ? Trouvez comment indiquer à Gitlab leur valeur ? 
+- `$HARBOR_TOKEN` : mot de passe ou token d'accès au registry
+- `$HARBOR_REGISTRY` : URL du registry Harbor
+
+Pour indiquer leur valeur à GitLab, il faut les définir comme **variables d'environnement** dans l'interface du projet GitLab :  
+Menu du projet → Paramètres → CI/CD → Variables.  
 
 
 Vous êtes presque prêt ...Il ne vous manque que la commande qui pousse votre image dans le registry : `docker push $HARBOR_REGISTRY/$CI_PROJET/$DOCKER_IMAGE_TAG` 
