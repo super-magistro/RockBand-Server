@@ -15,7 +15,7 @@ lint:
   stage: quality
   tags : #Les instructions tags permettent de cibler des runners spécifiques (ici, ceux capables d’exécuter Docker).
     - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
-  image: VERSION_NODE
+  image: $VERSION_NODE
   script:
     - npm install
     - npm run lint
