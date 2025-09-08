@@ -1,20 +1,25 @@
-stages:
+stages: # Définit l’ordre des étapes du pipeline (npm puis build).
   - npm
   - build
 
-variables:
+variables: # Définit des variables d’environnement réutilisables (ex: registre Harbor, nom du projet).
   HARBOR_REGISTRY: forge-registry.iut-larochelle.fr
   CI_PROJET: ns-2025-rguill01-automatisation
 
 npm:
   stage: npm
-  tags :
+  tags : #Les instructions tags permettent de cibler des runners spécifiques (ici, ceux capables d’exécuter Docker).
     - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
   image: node:alpine
   script:
     - npm install
     - npm run lint
     - npm run test
+
+# npm (stage npm): Utilise l’image Docker node:alpine pour exécuter des commandes Node.js.
+#   npm install: installe les dépendances du projet.
+#   npm run lint: vérifie la qualité du code avec un linter.
+#   npm run test: lance les tests automatisés.
 
 build:
   stage: build
@@ -29,3 +34,10 @@ build:
     #doivent etre identique ici le nom doit etre definie selon une route pour que le harbor
     #range le conteneur buildé dans le bon repos, le -t correspond au nom
     - docker push $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA
+
+# build (stage build):
+#   Utilise l’image Docker par défaut (tag docker).
+#   docker login: se connecte au registre Harbor avec des identifiants.
+#   docker info: affiche des infos sur Docker (utile pour le debug).
+#   docker build: construit une image Docker du projet, taguée avec le SHA du commit.
+#   docker push: pousse l’image construite vers le registre Harbor.
