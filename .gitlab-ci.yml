@@ -30,7 +30,6 @@ build-docker:
   stage: build
   tags:
     - docker
-#  image: $VERSION_NODE
   before_script:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$CI_PROJET # robot$user-login robot$user-token liens-depot-harbor
     - docker info
