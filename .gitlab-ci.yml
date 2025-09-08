@@ -52,6 +52,9 @@ build-sonar:
     name: sonarsource/sonar-scanner-cli:11
     entrypoint: [ "" ]
 
+  tags:
+    - docker
+
   stage: quality
 
   cache:
