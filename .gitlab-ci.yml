@@ -35,6 +35,9 @@ test:
   script:
     - npm install
     - npm run test
+  artifacts:
+    paths:
+      - coverage/lcov.info
 
 build-docker:
   stage: build
@@ -61,22 +64,23 @@ SonarQube:
   image:
     name: sonarsource/sonar-scanner-cli:11
     entrypoint: [ "" ]
-
   tags:
     - docker
-
   stage: quality
-
-  cache:
-    policy: pull-push
-    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
-    paths:
-      - "${SONAR_USER_HOME}/cache"
-      - sonar-scanner/
-
   script:
-    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
-    - sonar-scanner -Dsonar.eslint.reportPaths=eslint-report.json
+    # Installer les dépendances et exécuter lint + tests avec couverture
+    - npm install
+    - npx eslint . -f json -o eslint-report.json
+    - npm run test -- --coverage
+    # Lancer sonar-scanner avec toutes les infos
+    - sonar-scanner \
+      -Dsonar.host.url="${SONAR_HOST_URL}" \
+      -Dsonar.login="${SONAR_TOKEN}" \
+      -Dsonar.projectKey=ns-2025-rguill01-automatisation \
+      -Dsonar.sources=src \
+      -Dsonar.eslint.reportPaths=eslint-report.json \
+      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+      -Dsonar.sourceEncoding=UTF-8
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
