@@ -7,7 +7,11 @@ COPY test /test
 COPY public /public
 COPY package*.json ./
 
-RUN npm install
+RUN addgroup -S nonroot \
+    && adduser -S nonroot -G nonroot \
+    && npm install
+
+USER nonroot
 
 EXPOSE 3000
 CMD ["node", "server.js"]
