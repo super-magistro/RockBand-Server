@@ -27,5 +27,5 @@ build:
     - docker build -t $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA .
     #Le nom du build et le nom du push
     #doivent etre identique ici le nom doit etre definie selon une route pour que le harbor
-    #range le conteneur buildé dans le bon repos
+    #range le conteneur buildé dans le bon repos, le -t correspond au nom
     - docker push $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA
