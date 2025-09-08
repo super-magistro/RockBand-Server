@@ -1,32 +1,32 @@
-stages: # Définition des étapes du pipeline
+stages: # Définit l’ordre des étapes du pipeline (npm puis build).
   - quality
   - build
 
-variables: # Variables d’environnement communes à tous les jobs
+variables: # Définit des variables d’environnement réutilisables (ex: registre Harbor, nom du projet).
   HARBOR_REGISTRY: forge-registry.iut-larochelle.fr
   CI_PROJET: ns-2025-rguill01-automatisation
-  SONAR_USER_HOME: "ns-2025-rguill01/.sonar"  # Cache sonar
-  GIT_DEPTH: "0"  # Nécessaire pour sonar-scanner
-  CI_PIPELINE_SOURCE: merge_request_event
-  CI_COMMIT_BRANCH: main
+  SONAR_USER_HOME: "ns-2025-rguill01/.sonar"  # Defines the location of the analysis task cache
+  GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+  CI_PIPELINE_SOURCE: merge_request_event # règle pour lesquels SonarQube s'execute
+  CI_COMMIT_BRANCH: main # règle pour lesquels SonarQube s'execute
   VERSION_NODE: node:24.7.0-alpine3.22
 
-# ------------------ LINT -------------------
 lint:
   stage: quality
-  tags:
-    - docker
+  tags : #Les instructions tags permettent de cibler des runners spécifiques (ici, ceux capables d’exécuter Docker).
+    - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
   image: $VERSION_NODE
   script:
     - npm install
     - npm run lint
     - npm run lint:fix
     - npx eslint . -f json -o eslint-report.json
-  artifacts: # On garde le rapport eslint pour sonar
-    paths:
-      - eslint-report.json
 
-# ------------------ TEST -------------------
+# npm (stage npm): Utilise l’image Docker node:alpine pour exécuter des commandes Node.js.
+#   npm install: installe les dépendances du projet.
+#   npm run lint: vérifie la qualité du code avec un linter.
+#   npm run test: lance les tests automatisés.
+
 test:
   stage: quality
   tags:
@@ -34,13 +34,32 @@ test:
   image: $VERSION_NODE
   script:
     - npm install
-    - npm run test -- --coverage # Génère le rapport de couverture lcov.info
-  artifacts: # On sauvegarde le dossier de coverage pour le job suivant
+    - npm run test
+  artifacts:
     paths:
-      - coverage/
-    expire_in: 1h
+      - coverage/lcov.info
 
-# ------------------ SONARQUBE -------------------
+build-docker:
+  stage: build
+  tags:
+    - docker
+  before_script:
+    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$CI_PROJET # robot$user-login robot$user-token liens-depot-harbor
+    - docker info
+  script:
+    - docker build -t $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA .
+    #Le nom du build et le nom du push
+    #doivent etre identique ici le nom doit etre definie selon une route pour que le harbor
+    #range le conteneur buildé dans le bon repos, le -t correspond au nom (tags)
+    - docker push $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA
+
+# build (stage build):
+#   Utilise l’image Docker par défaut (tag docker).
+#   docker login: se connecte au registre Harbor avec des identifiants.
+#   docker info: affiche des infos sur Docker (utile pour le debug).
+#   docker build: construit une image Docker du projet, taguée avec le SHA du commit.
+#   docker push: pousse l’image construite vers le registre Harbor.
+
 SonarQube:
   image:
     name: sonarsource/sonar-scanner-cli:11
@@ -48,35 +67,24 @@ SonarQube:
 
   tags:
     - docker
+
   stage: quality
 
-  cache: # Cache sonar pour accélérer les scans
+  cache:
     policy: pull-push
     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
     paths:
       - "${SONAR_USER_HOME}/cache"
       - sonar-scanner/
 
-  dependencies: # On récupère les artifacts du job "test"
-    - test
-    - lint
+  dependencies:  # Récupère les artifacts de test
+    - testquality
 
   script:
-    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.eslint.reportPaths=eslint-report.json -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info # Rapport coverage Jest
-  allow_failure: true # Même si Sonar échoue, le pipeline continue
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.login="${SONAR_TOKEN}" -Dsonar.eslint.reportPaths=eslint-report.json -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+
+  allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_BRANCH == "develop"
-
-# ------------------ BUILD DOCKER -------------------
-build-docker:
-  stage: build
-  tags:
-    - docker
-  before_script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$CI_PROJET
-    - docker info
-  script:
-    - docker build -t $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA .
-    - docker push $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA
