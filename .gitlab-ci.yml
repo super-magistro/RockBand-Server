@@ -77,9 +77,15 @@ SonarQube:
       - "${SONAR_USER_HOME}/cache"
       - sonar-scanner/
 
+  dependencies:  # Récupère les artifacts de test
+    - test
+
   script:
-    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" \
-     -Dsonar.eslint.reportPaths=eslint-report.json
+    - sonar-scanner \
+      -Dsonar.host.url="${SONAR_HOST_URL}" \
+      -Dsonar.login="${SONAR_TOKEN}" \
+      -Dsonar.eslint.reportPaths=eslint-report.json \
+      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
