@@ -29,24 +29,6 @@ npm:
 #   npm run lint: vérifie la qualité du code avec un linter.
 #   npm run test: lance les tests automatisés.
 
-build-sonar:
-  stage: quality
-
-  cache:
-    policy: pull-push
-    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
-    paths:
-      - "${SONAR_USER_HOME}/cache"
-      - sonar-scanner/
-
-  script:
-    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
-  allow_failure: true
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_BRANCH == "develop"
-
 build-docker:
   stage: build
   tags:
@@ -67,3 +49,21 @@ build-docker:
 #   docker info: affiche des infos sur Docker (utile pour le debug).
 #   docker build: construit une image Docker du projet, taguée avec le SHA du commit.
 #   docker push: pousse l’image construite vers le registre Harbor.
+
+build-sonar:
+  stage: quality
+
+  cache:
+    policy: pull-push
+    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
+    paths:
+      - "${SONAR_USER_HOME}/cache"
+      - sonar-scanner/
+
+  script:
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
