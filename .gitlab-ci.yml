@@ -25,4 +25,4 @@ build:
     - docker info
   script:
     - docker build -t my-app:$CI_COMMIT_SHORT_SHA .
-    - docker push $HARBOR_REGISTRY/$CI_PROJET/$DOCKER_IMAGE_TAG
+    - docker push $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA
