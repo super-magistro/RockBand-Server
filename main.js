@@ -51,8 +51,11 @@ app.get('/', (req, res) => {
  */
 io.on('connection', (socket) => {
     // Génère une position aléatoire pour le nouvel utilisateur
-    const randomX = Math.floor(Math.random() * 400) + 50; // 50-450 (marge pour l'avatar)
-    const randomY = Math.floor(Math.random() * 400) + 50; // 50-450 (marge pour l'avatar)
+    const crypto = window.crypto || window.msCrypto;
+    let array = new Uint32Array(2);
+    crypto.getRandomValues(array);
+    let randomX = (array[0] % 400) + 50; // 50-450
+    let randomY = (array[1] % 400) + 50; // 50-450
 
     // Ajoute l'utilisateur à la liste des connectés
     connectedUsers.set(socket.id, {
