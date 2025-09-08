@@ -62,11 +62,7 @@ SonarQube:
     - lint
 
   script:
-    - sonar-scanner \
-      -Dsonar.host.url="${SONAR_HOST_URL}" \ # URL du serveur SonarQube
-      -Dsonar.token="${SONAR_TOKEN}" \       # Token d’authentification
-      -Dsonar.eslint.reportPaths=eslint-report.json \ # Rapport eslint
-      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info # Rapport coverage Jest
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.eslint.reportPaths=eslint-report.json -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info # Rapport coverage Jest
   allow_failure: true # Même si Sonar échoue, le pipeline continue
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
