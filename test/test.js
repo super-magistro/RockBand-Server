@@ -2,7 +2,7 @@
 
 import { expect } from 'chai';
 import request from 'supertest';
-import { app } from '../main.js';
+import { app } from '../src/main.js';
 
 describe('GET /', function () {
     it('should return 200 OK and contain "To be continued ..." text', function (done) {

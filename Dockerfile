@@ -1,7 +1,11 @@
 FROM node:24.7.0-alpine3.22
 
 WORKDIR /app
-COPY . .
+
+COPY src /src
+COPY test /test
+COPY public /public
+COPY package*.json ./
 
 RUN npm install
 
