@@ -20,6 +20,7 @@ lint:
     - npm install
     - npm run lint
     - npm run lint:fix
+    - npx eslint . -f json -o eslint-report.json
 
 # npm (stage npm): Utilise l’image Docker node:alpine pour exécuter des commandes Node.js.
 #   npm install: installe les dépendances du projet.
@@ -75,6 +76,7 @@ SonarQube:
 
   script:
     - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
+    - sonar-scanner -Dsonar.eslint.reportPaths=eslint-report.json
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
