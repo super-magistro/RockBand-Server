@@ -2,9 +2,9 @@ FROM node:24.7.0-alpine3.22
 
 WORKDIR /app
 
-COPY src /src
-COPY test /test
-COPY public /public
+COPY src ./src
+COPY test ./test
+COPY public ./public
 COPY package*.json ./
 
 RUN addgroup -S nonroot \
@@ -14,4 +14,4 @@ RUN addgroup -S nonroot \
 USER nonroot
 
 EXPOSE 3000
-CMD ["node", "server.js"]
+CMD ["node", "/src/server.js"]
