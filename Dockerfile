@@ -9,7 +9,7 @@ COPY package*.json ./
 
 RUN addgroup -S nonroot \
     && adduser -S nonroot -G nonroot \
-    && npm install
+    && npm install --ignore-scripts
 
 USER nonroot
 
