@@ -11,7 +11,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 // Initialisation de l'application Express et du serveur HTTP
-const app = express();
+const app = express();// Middleware pour activer CORS uniquement pour un domaine de confiance
+// Middleware pour activer CORS uniquement pour un domaine de confiance
+const corsOptions = {
+    origin: 'http://localhost:3000' // À remplacer par le domaine de confiance en production
+};
+app.use(cors(corsOptions));
+
 const server = http.createServer(app);
 
 // Initialisation de Socket.IO avec configuration CORS
