@@ -1,7 +1,6 @@
 stages: # Définit l’ordre des étapes du pipeline (npm puis build).
-  - before-build
-  - build
   - quality
+  - build
 
 variables: # Définit des variables d’environnement réutilisables (ex: registre Harbor, nom du projet).
   HARBOR_REGISTRY: forge-registry.iut-larochelle.fr
@@ -12,12 +11,11 @@ variables: # Définit des variables d’environnement réutilisables (ex: regist
   CI_COMMIT_BRANCH: main # règle pour lesquels SonarQube s'execute
 
 node:
-  stage: before-build
+  stage: quality
   tags : #Les instructions tags permettent de cibler des runners spécifiques (ici, ceux capables d’exécuter Docker).
     - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
   image: node:alpine
   script:
-    - npm install
     - npm run lint
     - npm run test
 
@@ -34,6 +32,7 @@ build-docker:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$CI_PROJET # robot$user-login robot$user-token liens-depot-harbor
     - docker info
   script:
+    - npm install
     - docker build -t $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA .
     #Le nom du build et le nom du push
     #doivent etre identique ici le nom doit etre definie selon une route pour que le harbor
