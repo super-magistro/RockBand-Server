@@ -21,8 +21,11 @@ build:
   tags:
     - docker
   before_script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$CI_PROJET
+    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$CI_PROJET # robot$user-login robot$user-token liens-depot-harbor
     - docker info
   script:
-    - docker build -t my-app:$CI_COMMIT_SHORT_SHA .
+    - docker build -t $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA .
+    #Le nom du build et le nom du push
+    #doivent etre identique ici le nom doit etre definie selon une route pour que le harbor
+    #range le conteneur buildé dans le bon repos
     - docker push $HARBOR_REGISTRY/$CI_PROJET/$CI_COMMIT_SHORT_SHA
