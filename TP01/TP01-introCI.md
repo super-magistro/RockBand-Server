@@ -119,8 +119,16 @@ Menu du projet → Paramètres → CI/CD → Variables.
 
 Vous êtes presque prêt ...Il ne vous manque que la commande qui pousse votre image dans le registry : `docker push $HARBOR_REGISTRY/$CI_PROJET/$DOCKER_IMAGE_TAG` 
 
-> Ajoutez-la à votre pipeline, faites attention aux variables, vérifiez bien leur disponibilité et adaptez si besoin. 
+> Ajoutez-la à votre pipeline, faites attention aux variables, vérifiez bien leur disponibilité et adaptez si besoin.
+Voici ce que représentent ces variables dans le contexte du pipeline CI/CD et du push d’image Docker vers un registry :
 
+- \`$HARBOR_USER\`: identifiant (nom d’utilisateur) pour se connecter au registry Harbor.
+- \`$HARBOR_TOKEN\`: mot de passe ou token d’accès associé à l’utilisateur pour le registry.
+- \`$HARBOR_REGISTRY\`: URL du registry Harbor (ex: forge-registry.iut-larochelle.fr/harbor/projects).
+- \`$CI_PROJET\`: nom du projet ou namespace dans le registry (souvent une variable personnalisée ou \`$CI_PROJECT_PATH\` dans GitLab).
+- \`$DOCKER_IMAGE_TAG\`: tag de l’image Docker, souvent basé sur le commit ou une variable d’environnement GitLab (\`$CI_COMMIT_SHA\`).
+
+Elles servent à automatiser l’authentification et le nommage des images lors du push dans le registry.
 > Testez votre pipeline, observez le rendu dans le registry. 
 
 **N'oubliez pas de mettre en place des règles pour supprimer vos images régulièrement dans le registry afin d'éviter qu'elles ne s'accumulent et n'occupent l'espace disponible inutilement !** 
