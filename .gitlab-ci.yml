@@ -2,6 +2,9 @@ stages:
   - npm
   - build
 
+variables:
+  HARBOR_REGISTRY: forge-registry.iut-larochelle.fr
+
 npm:
   stage: npm
   tags :
