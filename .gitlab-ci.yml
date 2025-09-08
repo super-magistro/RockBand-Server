@@ -19,12 +19,20 @@ lint:
   script:
     - npm install
     - npm run lint
-    - npm run test
+    - npm run lint:fix
 
 # npm (stage npm): Utilise l’image Docker node:alpine pour exécuter des commandes Node.js.
 #   npm install: installe les dépendances du projet.
 #   npm run lint: vérifie la qualité du code avec un linter.
 #   npm run test: lance les tests automatisés.
+
+test:
+  stage: quality
+  tags:
+    - docker
+  image: $VERSION_NODE
+  script:
+    - npm run test
 
 build-docker:
   stage: build
