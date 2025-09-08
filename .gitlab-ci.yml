@@ -1,11 +1,7 @@
 stages: # Définit l’ordre des étapes du pipeline (npm puis build).
-  - pré-build
+  - before-build
   - build
   - quality
-
-image:
-  name: sonarsource/sonar-scanner-cli:11
-  entrypoint: [""]
 
 variables: # Définit des variables d’environnement réutilisables (ex: registre Harbor, nom du projet).
   HARBOR_REGISTRY: forge-registry.iut-larochelle.fr
@@ -15,8 +11,8 @@ variables: # Définit des variables d’environnement réutilisables (ex: regist
   CI_PIPELINE_SOURCE: merge_request_event # règle pour lesquels SonarQube s'execute
   CI_COMMIT_BRANCH: main # règle pour lesquels SonarQube s'execute
 
-npm:
-  stage: pré-build
+node:
+  stage: before-build
   tags : #Les instructions tags permettent de cibler des runners spécifiques (ici, ceux capables d’exécuter Docker).
     - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
   image: node:alpine
@@ -52,6 +48,10 @@ build-docker:
 #   docker push: pousse l’image construite vers le registre Harbor.
 
 build-sonar:
+  image:
+    name: sonarsource/sonar-scanner-cli:11
+    entrypoint: [ "" ]
+
   stage: quality
 
   cache:
