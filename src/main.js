@@ -40,13 +40,12 @@ app.use(express.static('public'));
  * Gestion des erreurs ajoutée pour capturer les problèmes lors de l'envoi du fichier.
  */
 app.get('/', (req, res) => {
-    try {
-        res.sendFile(join(__dirname, 'public', 'index.html'));
-    } catch (error) {
-        res.status(500).send('Erreur lors du chargement de la page principale.');
-    }
-});
-
+        try {
+            res.sendFile(join(__dirname, 'public', 'index.html'));
+        } catch {
+            res.status(500).send('Erreur lors du chargement de la page principale.');
+        }
+    });
 /**
  * Gestion des connexions Socket.IO.
  * - Ajoute l'utilisateur connecté avec une position aléatoire.
