@@ -32,6 +32,7 @@ test:
     - docker
   image: $VERSION_NODE
   script:
+    - npm install
     - npm run test
 
 build-docker:
