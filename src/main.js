@@ -31,8 +31,7 @@ const io = new Server(server, {
 // Stockage des utilisateurs connectés et de leurs positions
 const connectedUsers = new Map();
 
-// Middleware pour activer CORS sur toutes les routes
-app.use(cors());
+
 // Middleware pour servir les fichiers statiques du dossier 'public'
 app.use(express.static('public'));
 
