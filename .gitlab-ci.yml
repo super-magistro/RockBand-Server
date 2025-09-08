@@ -16,6 +16,7 @@ node:
     - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
   image: node:alpine
   script:
+    - npm install
     - npm run lint
     - npm run test
 
