@@ -1,4 +1,5 @@
 stages: # Définit l’ordre des étapes du pipeline (npm puis build).
+  - pré-build
   - build
   - quality
 
@@ -15,7 +16,7 @@ variables: # Définit des variables d’environnement réutilisables (ex: regist
   CI_COMMIT_BRANCH: main # règle pour lesquels SonarQube s'execute
 
 npm:
-  stage: build
+  stage: pré-build
   tags : #Les instructions tags permettent de cibler des runners spécifiques (ici, ceux capables d’exécuter Docker).
     - docker # il existe d'autres tags (shell en particulier), pourquoi et comment choisir ?
   image: node:alpine
