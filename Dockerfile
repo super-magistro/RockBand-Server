@@ -14,4 +14,4 @@ RUN addgroup -S nonroot \
 USER nonroot
 
 EXPOSE 3000
-CMD ["node", "/src/server.js"]
+CMD ["node", "src/server.js"]

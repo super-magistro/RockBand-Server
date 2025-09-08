@@ -17,7 +17,7 @@ const server = http.createServer(app);
 // Initialisation de Socket.IO avec configuration CORS
 const io = new Server(server, {
     cors: {
-        origin: "*",
+        origin: "http://localhost:3000",
         methods: ["GET", "POST"]
     }
 });
