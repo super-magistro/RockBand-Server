@@ -3,7 +3,7 @@ stages:
   - build
 
 variables:
-  HARBOR_REGISTRY: forge-registry.iut-larochelle.fr/ns-2025-rguill01-automatisation
+  HARBOR_REGISTRY: forge-registry.iut-larochelle.fr
   CI_PROJET: ns-2025-rguill01-automatisation
 
 npm:
