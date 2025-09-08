@@ -1,6 +1,6 @@
 FROM node:24.7.0-alpine3.22
 
-WORKDIR ./app
+WORKDIR /app
 COPY . .
 
 RUN npm install
