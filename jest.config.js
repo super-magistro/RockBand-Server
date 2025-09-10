@@ -1,3 +1,5 @@
+/* eslint-env node */
+/* eslint-disable no-undef */
 // jest.config.js
 module.exports = {
     // Indique où se trouvent les tests (par défaut __tests__ ou fichiers *.test.js)
