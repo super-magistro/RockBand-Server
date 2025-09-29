@@ -10,7 +10,7 @@ variables: # Définit des variables d’environnement réutilisables (ex: regist
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
   CI_PIPELINE_SOURCE: merge_request_event # règle pour lesquels SonarQube s'execute
   CI_COMMIT_BRANCH: main # règle pour lesquels SonarQube s'execute
-  VERSION_NODE: node:24.7.0-alpine3.227
+  VERSION_NODE: node:24-alpine
   KUBE_CONTEXT: labs-iut-info/labsagent:labsagentiut # A quoi sert cette ligne ?
   KUBECTL: "kubectl --insecure-skip-tls-verify"
   K8S_NAMESPACE: ns-rguill01
