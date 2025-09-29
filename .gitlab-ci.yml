@@ -1,6 +1,7 @@
 stages: # Définit l’ordre des étapes du pipeline (npm puis build).
   - quality
   - build
+  - deploy
 
 variables: # Définit des variables d’environnement réutilisables (ex: registre Harbor, nom du projet).
   HARBOR_REGISTRY: forge-registry.iut-larochelle.fr
@@ -91,3 +92,25 @@ SonarQube:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_BRANCH == "develop"
+
+deploy:
+  stage: deploy
+  extends: [.kube-context]
+  tags :
+    - docker
+  environment:
+    name: production
+    url: "automatisation-ns-rguill01.iut-larochelle.fr"
+  image:
+    name: bitnami/kubectl:1.31.3
+    entrypoint: [""]
+  script:
+    - if ! $KUBECTL get ns | grep $K8S_NAMESPACE ; then $KUBECTL create namespace $K8S_NAMESPACE ; fi
+    - $KUBECTL delete --ignore-not-found=true secret gitlab-auth --namespace=$K8S_NAMESPACE
+    - $KUBECTL create secret docker-registry gitlab-auth --docker-server=TODO --docker-username=TODO --docker-password=TODO --namespace=$K8S_NAMESPACE
+    - $KUBECTL delete --ignore-not-found=true -f k8s/
+    - cat k8s/deployment.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/service.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/ingress.yml | envsubst | $KUBECTL apply -f -
+  only:
+    - main

@@ -1,0 +1,15 @@
+# k8s/service.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: automatisation-svc           # Nom du service le meme que Ingress
+  namespace: ns-rguill01            # Ton namespace
+  labels:
+    component: web
+spec:
+  type: ClusterIP                    # Service accessible seulement dans le cluster
+  selector:
+    component: web                   # Correspond au label des pods de ton déploiement
+  ports:
+    - port: 80                       # Port du Service (Ingress parlera à ce port)
+      targetPort: 3000               # Port réel du pod Node.js
