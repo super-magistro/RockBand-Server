@@ -21,6 +21,9 @@ lint:
     - npm run lint
     - npm run lint:fix
     - npx eslint . -f json -o eslint-report.json
+  artifacts:
+    paths:
+      - eslint-report.json
 
 # npm (stage npm): Utilise l’image Docker node:alpine pour exécuter des commandes Node.js.
 #   npm install: installe les dépendances du projet.
