@@ -10,7 +10,10 @@ variables: # Définit des variables d’environnement réutilisables (ex: regist
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
   CI_PIPELINE_SOURCE: merge_request_event # règle pour lesquels SonarQube s'execute
   CI_COMMIT_BRANCH: main # règle pour lesquels SonarQube s'execute
-  VERSION_NODE: node:24.7.0-alpine3.22
+  VERSION_NODE: node:24.7.0-alpine3.227
+  KUBE_CONTEXT: labs-iut-info/labsagent:labsagentiut # A quoi sert cette ligne ?
+  KUBECTL: "kubectl --insecure-skip-tls-verify"
+  K8S_NAMESPACE: ns-rguill01
 
 lint:
   stage: quality
@@ -92,6 +95,10 @@ SonarQube:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_BRANCH == "develop"
+
+.kube-context:
+  before_script:
+    - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi # Quel est le rôle de ce script ?
 
 deploy:
   stage: deploy
