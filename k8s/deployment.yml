@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: automatisation # Nom du conteneur
-          image: forge-registry.iut-larochelle.fr/ns-2025-rguill01-automatisation/4b13d9de@sha256:ab5147b55f6acbf71906d55380d5d0b215418992d354fb1e6c896450358cd09a
+          image: ${HARBOR_REGISTRY}/${CI_PROJECT}/${CI_COMMIT_SHORT_SHA}
           ports:
             - containerPort: 3000 # Port exposé dans ton conteneur Node.js (exemple)
       imagePullSecrets:

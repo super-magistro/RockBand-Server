@@ -103,21 +103,21 @@ SonarQube:
 deploy:
   stage: deploy
   extends: [.kube-context]
-  tags :
+  tags : 
     - docker
   environment:
     name: production
-    url: "automatisation-ns-rguill01.iut-larochelle.fr"
-  image:
-    name: bitnami/kubectl:1.31.3
+    url: https://super-singe.labs.iut-larochelle.fr
+  image: 
+    name: bitnami/kubectl # image Docker avec kubectl
     entrypoint: [""]
   script:
     - if ! $KUBECTL get ns | grep $K8S_NAMESPACE ; then $KUBECTL create namespace $K8S_NAMESPACE ; fi
     - $KUBECTL delete --ignore-not-found=true secret gitlab-auth --namespace=$K8S_NAMESPACE
-    - $KUBECTL create secret docker-registry gitlab-auth --docker-server=TODO --docker-username=TODO --docker-password=TODO --namespace=$K8S_NAMESPACE
-    - $KUBECTL delete --ignore-not-found=true -f k8s/
+    - $KUBECTL create secret docker-registry gitlab-auth --docker-server=$HARBOR_REGISTRY --docker-username=$HARBOR_USER --docker-password=$HARBOR_TOKEN --namespace=$K8S_NAMESPACE
+    - $KUBECTL delete --ignore-not-found=true -f k8s/ 
     - cat k8s/deployment.yml | envsubst | $KUBECTL apply -f -
-    - cat k8s/service.yml | envsubst | $KUBECTL apply -f -
-    - cat k8s/ingress.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/service.yml | $KUBECTL apply -f -     
+    - cat k8s/ingress.yml | $KUBECTL apply -f -
   only:
     - main
