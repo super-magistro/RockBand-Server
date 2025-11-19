@@ -107,7 +107,7 @@ deploy:
     - docker
   environment:
     name: production
-    url: https://super-singe.labs.iut-larochelle.fr
+    url: https://funky-singe.labs.iut-larochelle.fr
   image: 
     name: bitnami/kubectl # image Docker avec kubectl
     entrypoint: [""]

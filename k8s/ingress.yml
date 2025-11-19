@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: nginx            # Controller Ingress utilisé sur le cluster IUT
   rules:
-    - host: super-singe.labs.iut-larochelle.fr  # Remplace "automatisation" par le nom choisi
+    - host: funky-singe.labs.iut-larochelle.fr  # Remplace "automatisation" par le nom choisi
       http:
         paths:
           - path: /
