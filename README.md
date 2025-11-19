@@ -1,9 +1,36 @@
 # Projet Virtualisation (RockBand Server)
 
-**Membres du binôme :**
+⚠️ **Note importante :** Suite à l'impossibilité de joindre le cluster Kubernetes de l'IUT (problème de timeout réseau), nous fournissons ici la version **conteneurisée (Docker)** du projet qui est fonctionnelle en local. ([voir la note ci-dessous](#-note-sur-le-déploiement))
 
-* Romain Guillon
-* Wilson Maillard
+## 👥 Membres du Binome
+
+* **Romain Guillon** (ns-2025-rguill01)
+* **Wilson Maillard**
+
+## 🔗 Dépôt Git
+
+* **URL :** `[https://forge.iut-larochelle.fr/labs-iut-info/etudiants/y2/ns-2025-rguill01.git]`
+
+## 🐳 Installation et Lancement (Docker)
+
+Le projet est conçu pour tourner dans un conteneur Docker.
+
+### Prérequis
+
+* **Docker** installé sur la machine.
+
+### Démarrage
+
+Pour construire et lancer le projet, ouvrez un terminal à la racine du projet et exécutez :
+
+```bash
+docker compose up --build
+```
+
+### Accès à l'application
+
+Une fois le conteneur lancé, ouvrez votre navigateur à l'adresse suivante :
+**http://localhost:3000**
 
 ### ⚠️ Note sur le déploiement
 
@@ -24,3 +51,5 @@ PING 193.48.38.59 (193.48.38.59) 56(84) bytes of data.
 
 super-magistro@kabruVI:~/Documents/IUT/Semestre5/virtualisation/TP2/labs-config$ 
 ```
+
+*C'est pour cette raison que la démonstration se fait via Docker Local sur le port 3000.*
